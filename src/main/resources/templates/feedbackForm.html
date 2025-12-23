@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan Aquarium Visitor Feedback</title>
+    <style>
+        /* Requirement 3: GUI Design & Visual Appeal */
+        :root {
+            --primary-blue: #0056b3;
+            --light-blue: #e9f2ff;
+            --accent-teal: #20c997;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 10px solid var(--primary-blue);
+        }
+
+        /* Requirement 4: Name and ID at the top */
+        .student-header {
+            background-color: var(--light-blue);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .question-card {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            transition: transform 0.2s;
+        }
+
+        .question-card:hover {
+            transform: scale(1.01);
+            border-color: var(--accent-teal);
+        }
+
+        label.main-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        .options-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .input-text {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+
+        button {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 18px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 30px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #003d7a;
+        }
+
+        .required-star { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="student-header">
+        <div>👨‍🎓 Student Name: Bhuiyan A R Golam Morshed <!--<span th:text="${displayName}">Loading...</span>--></div>
+        <div>🆔 ID: M25W0515 <!--<span th:text="${displayId}">Loading...</span>--></div>
+    </div>
+
+    <h1>Aquarium Visitor Survey</h1>
+    <p class="subtitle">Your feedback helps us maintain the beauty of Japan's marine life exhibits.</p>
+
+    <form th:action="@{/submit}" th:object="${feedback}" method="post">
+
+        <div class="question-card">
+            <label class="main-label">Full Name <span class="required-star">*</span></label>
+            <input type="text" th:field="*{fullName}" class="input-text" placeholder="Enter your name" required>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">Student ID <span class="required-star">*</span></label>
+            <input type="text" th:field="*{studentId}" class="input-text" placeholder="Enter your Student ID" required>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">1. How would you rate the friendliness of the staff?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q1StaffInteraction}" value="Excellent" required> Excellent</label>
+                <label class="option-item"><input type="radio" th:field="*{q1StaffInteraction}" value="Good"> Good</label>
+                <label class="option-item"><input type="radio" th:field="*{q1StaffInteraction}" value="Average"> Average</label>
+                <label class="option-item"><input type="radio" th:field="*{q1StaffInteraction}" value="Poor"> Poor</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">2. Did the marine animals appear healthy and active?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q2AnimalHealth}" value="Strongly Agree" required> Strongly Agree</label>
+                <label class="option-item"><input type="radio" th:field="*{q2AnimalHealth}" value="Agree"> Agree</label>
+                <label class="option-item"><input type="radio" th:field="*{q2AnimalHealth}" value="Disagree"> Disagree</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">3. How clean were the viewing glass and tanks?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q3Cleanliness}" value="Perfect"> Perfect</label>
+                <label class="option-item"><input type="radio" th:field="*{q3Cleanliness}" value="Satisfactory"> Satisfactory</label>
+                <label class="option-item"><input type="radio" th:field="*{q3Cleanliness}" value="Needs Improvement"> Needs Improvement</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">4. Rate the quality of the guided tours/presentations:</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q4Tours}" value="Very Informative"> Very Informative</label>
+                <label class="option-item"><input type="radio" th:field="*{q4Tours}" value="Average"> Average</label>
+                <label class="option-item"><input type="radio" th:field="*{q4Tours}" value="Not Helpful"> Not Helpful</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">5. How accessible were the facilities for wheelchairs/strollers?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q5Accessibility}" value="Very Easy"> Very Easy</label>
+                <label class="option-item"><input type="radio" th:field="*{q5Accessibility}" value="Difficult"> Difficult</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">6. Was the signage and direction mapping clear?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q6Signage}" value="Yes"> Yes</label>
+                <label class="option-item"><input type="radio" th:field="*{q6Signage}" value="Somewhat"> Somewhat</label>
+                <label class="option-item"><input type="radio" th:field="*{q6Signage}" value="No"> No</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">7. Rate the food variety in the cafeteria:</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q7Food}" value="Great Variety"> Great Variety</label>
+                <label class="option-item"><input type="radio" th:field="*{q7Food}" value="Limited"> Limited</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">8. How was the selection of souvenirs in the gift shop?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q8GiftShop}" value="Excellent"> Excellent</label>
+                <label class="option-item"><input type="radio" th:field="*{q8GiftShop}" value="Overpriced"> Overpriced</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">9. Was the crowd management handled well?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q9Crowd}" value="Comfortable"> Comfortable</label>
+                <label class="option-item"><input type="radio" th:field="*{q9Crowd}" value="Too Crowded"> Too Crowded</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">10. Rate the ambient lighting of the exhibits:</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q10Lighting}" value="Atmospheric"> Atmospheric</label>
+                <label class="option-item"><input type="radio" th:field="*{q10Lighting}" value="Too Dark"> Too Dark</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">11. Did you enjoy the interactive touch-pool area?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q11Interactive}" value="Loved it"> Loved it</label>
+                <label class="option-item"><input type="radio" th:field="*{q11Interactive}" value="Didn't Visit"> Didn't Visit</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">12. Did you feel the safety protocols were adequate?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q12Safety}" value="Very Safe"> Very Safe</label>
+                <label class="option-item"><input type="radio" th:field="*{q12Safety}" value="Average"> Average</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">13. Rate the cleanliness of the restrooms:</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q13Restrooms}" value="Clean"> Clean</label>
+                <label class="option-item"><input type="radio" th:field="*{q13Restrooms}" value="Dirty"> Dirty</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">14. Was the ticket price worth the experience?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q14Value}" value="Great Value"> Great Value</label>
+                <label class="option-item"><input type="radio" th:field="*{q14Value}" value="Expensive"> Expensive</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">15. Were the audio guides available in English/Multiple languages?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q15Languages}" value="Yes"> Yes</label>
+                <label class="option-item"><input type="radio" th:field="*{q15Languages}" value="No"> No</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">16. Availability of seating/resting areas between exhibits?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q16Seating}" value="Sufficient"> Sufficient</label>
+                <label class="option-item"><input type="radio" th:field="*{q16Seating}" value="None Found"> None Found</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">17. Would you recommend this aquarium to friends?</label>
+            <div class="options-grid">
+                <label class="option-item"><input type="radio" th:field="*{q17Recommend}" value="Definitely"> Definitely</label>
+                <label class="option-item"><input type="radio" th:field="*{q17Recommend}" value="Maybe"> Maybe</label>
+                <label class="option-item"><input type="radio" th:field="*{q17Recommend}" value="No"> No</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <label class="main-label">Additional Review Comments:</label>
+            <textarea th:field="*{additionalComments}" placeholder="Share more about your interaction with staff or animal well-being..."></textarea>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>

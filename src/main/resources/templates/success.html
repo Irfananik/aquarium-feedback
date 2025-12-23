@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Submission Successful</title>
+    <style> /* ... same basic styles as form ... */ </style>
+</head>
+<body>
+<div class="container">
+    <h1>✅ Feedback Submitted</h1>
+    <p th:if="${message}" style="color: green; font-size: 1.2em;" th:text="${message}"></p>
+    <p>Your feedback is valuable to us. Thank you for your time!</p>
+    <p>You can view the collected data (if you are an admin): <a th:href="@{/admin/view}">Admin View</a></p>
+</div>
+</body>
+</html>

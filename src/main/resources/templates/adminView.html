@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Aquarium Feedback Results</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .table-container {
+            width: 100%;
+            overflow-x: auto; /* Adds horizontal scroll for 17 columns */
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 2000px; }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+        th { background-color: #0056b3; color: white; position: sticky; top: 0; }
+        tr:hover { background-color: #f1f1f1; }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background: #20c997;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📊 Aquarium Visitor Feedback - Admin Dashboard</h2>
+<a th:href="@{/}" class="back-btn">← Back to Form</a>
+
+<div class="table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Student ID</th>
+            <th>Q1: Staff</th>
+            <th>Q2: Health</th>
+            <th>Q3: Clean</th>
+            <th>Q4: Tours</th>
+            <th>Q5: Access</th>
+            <th>Q6: Signs</th>
+            <th>Q7: Food</th>
+            <th>Q8: Gift</th>
+            <th>Q9: Crowd</th>
+            <th>Q10: Light</th>
+            <th>Q11: Touch</th>
+            <th>Q12: Safety</th>
+            <th>Q13: Restroom</th>
+            <th>Q14: Value</th>
+            <th>Q15: Lang</th>
+            <th>Q16: Seats</th>
+            <th>Q17: Rec</th>
+            <th>Comments</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="fb : ${feedbacks}">
+            <td th:text="${fb.id}"></td>
+            <td th:text="${fb.fullName}"></td>
+            <td th:text="${fb.studentId}"></td>
+            <td th:text="${fb.q1StaffInteraction}"></td>
+            <td th:text="${fb.q2AnimalHealth}"></td>
+            <td th:text="${fb.q3Cleanliness}"></td>
+            <td th:text="${fb.q4Tours}"></td>
+            <td th:text="${fb.q5Accessibility}"></td>
+            <td th:text="${fb.q6Signage}"></td>
+            <td th:text="${fb.q7Food}"></td>
+            <td th:text="${fb.q8GiftShop}"></td>
+            <td th:text="${fb.q9Crowd}"></td>
+            <td th:text="${fb.q10Lighting}"></td>
+            <td th:text="${fb.q11Interactive}"></td>
+            <td th:text="${fb.q12Safety}"></td>
+            <td th:text="${fb.q13Restrooms}"></td>
+            <td th:text="${fb.q14Value}"></td>
+            <td th:text="${fb.q15Languages}"></td>
+            <td th:text="${fb.q16Seating}"></td>
+            <td th:text="${fb.q17Recommend}"></td>
+            <td th:text="${fb.additionalComments}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
